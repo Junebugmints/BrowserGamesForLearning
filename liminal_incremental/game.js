@@ -136,11 +136,11 @@ updateUI();
 
 setInterval(() => {
     if (gameState.condensorCount > 0) {
-        gameState.currency += gameState.condensorCount / 10;
+        gameState.currency += gameState.condensorCount / 100;
         updateUI();
     }
 
-}, 100)
+}, 10)
 
 setInterval(() => {
     saveGame();
