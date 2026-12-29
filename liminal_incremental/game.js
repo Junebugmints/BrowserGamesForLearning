@@ -1,4 +1,24 @@
-let gameState = { currency: 0, clickPower: 1, condensorIncrementCost: 10, condensorCount: 0, condensorCost: 25 };
+
+let isLoading = false;
+
+let gameState = new Proxy({
+    currency: 0,
+    clickPower: 1,
+    condensorIncrementCost: 10,
+    condensorCount: 0,
+    condensorCost: 25
+}, {
+    set(target, property, value) {
+        target[property] = value;
+
+        if (!isLoading) {
+            updateUI();
+        }
+
+        return true;
+    }
+});
+
 const gatherBtn = document.getElementById("gather-btn");
 const condensorIncrementBtn = document.getElementById("condensor-increment-btn");
 const condensorBtn = document.getElementById("condensor-btn");
@@ -18,12 +38,9 @@ function updateUI() {
     vps.textContent = formatNumber(gameState.condensorCount);
     condensorCountEl.textContent = gameState.condensorCount;
     condensorCostEl.textContent = formatNumber(gameState.condensorCost);
-    if (gameState.currency < gameState.condensorIncrementCost) {
-        condensorIncrementBtn.disabled = true;
-    } else condensorIncrementBtn.disabled = false;
-    if (gameState.currency < gameState.condensorCost) {
-        condensorBtn.disabled = true;
-    } else condensorBtn.disabled = false;
+
+    condensorIncrementBtn.disabled = gameState.currency < gameState.condensorIncrementCost;
+    condensorBtn.disabled = gameState.currency < gameState.condensorCost;
 }
 
 /* function formatNumber(num) {
@@ -92,17 +109,21 @@ function loadGame() {
     const savedData = localStorage.getItem("brightPoolsSave");
     if (savedData != null) {
         const parsedData = JSON.parse(savedData);
-        gameState.currency = parsedData.currency || 0;
-        gameState.clickPower = parsedData.clickPower || 1;
-        gameState.condensorIncrementCost = parsedData.condensorIncrementCost || 10;
-        gameState.condensorCount = parsedData.condensorCount || 0;
-        gameState.condensorCost = parsedData.condensorCost || 25;
+
+        isLoading = true;
+
+        gameState.currency = parsedData.currency ?? 0;
+        gameState.clickPower = parsedData.clickPower ?? 1;
+        gameState.condensorIncrementCost = parsedData.condensorIncrementCost ?? 10;
+        gameState.condensorCount = parsedData.condensorCount ?? 0;
+        gameState.condensorCost = parsedData.condensorCost ?? 25;
+
+        isLoading = false;
     }
 }
 
 gatherBtn.addEventListener("click", () => {
     gameState.currency += gameState.clickPower
-    updateUI();
 });
 
 condensorIncrementBtn.addEventListener("click", () => {
@@ -111,7 +132,6 @@ condensorIncrementBtn.addEventListener("click", () => {
         gameState.clickPower++;
         gameState.condensorIncrementCost = Math.floor(gameState.condensorIncrementCost * 1.5);
     }
-    updateUI();
 });
 
 condensorBtn.addEventListener("click", () => {
@@ -120,7 +140,6 @@ condensorBtn.addEventListener("click", () => {
         gameState.condensorCount++;
         gameState.condensorCost = Math.floor(gameState.condensorCost * 1.5);
     }
-    updateUI();
 });
 
 resetBtn.addEventListener("click", () => {
@@ -136,14 +155,10 @@ updateUI();
 
 setInterval(() => {
     if (gameState.condensorCount > 0) {
-        gameState.currency += gameState.condensorCount / 10;   
+        gameState.currency += gameState.condensorCount / 100;   
     }
 
-}, 100)
-
-setInterval(() => {
-    updateUI();
-}, 1000)
+}, 10)
 
 setInterval(() => {
     saveGame();
@@ -175,7 +190,7 @@ end
 local ticks = 0
 local autosaveInterval = 5
 local nextSave = 0
-while true do
+while true
     upgrade1()
     upgrade2()
     upgrade3()
