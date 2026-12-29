@@ -1,0 +1,57 @@
+body {
+    background-color: #181c24;
+    color: #e2e8f0;
+    text-align: center;
+    font-family: sans-serif;
+    user-select: none;
+}
+
+#shelf {
+    display: flex;
+    justify-content: center;
+    align-items: flex-end;
+    gap: 12px;
+    height: 360px;
+}
+
+#scramble-btn {
+    margin-top: 24px;
+    padding: 10px 20px;
+    font-size: 16px;
+    border-radius: 6px;
+    border: none;
+    background-color: #38bdf8;
+    color: #0f172a;
+    font-weight: bold;
+    cursor: pointer;
+    user-select: none;
+}
+
+#moves {
+    color: #94a3b8;
+    margin-top: -8px;
+}
+
+.diff-btn {
+    margin-top: 24px;
+    border-radius: 6px;
+    font-weight: bold;
+    cursor: pointer;
+    padding: 10px;
+    border: none;
+    font-size: 16px;
+    width: 33%;
+    user-select: none;
+}
+
+#easy-btn {
+    background-color: hsl(93, 80%, 50%);
+}
+
+#medium-btn {
+    background-color: hsl(58, 80%, 50%);
+}
+
+#hard-btn {
+    background-color: hsl(10, 80%, 50%);
+}

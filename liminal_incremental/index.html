@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <link rel="stylesheet" href="styles.css">
+    <title>Liminal Incremental</title>
+</head>
+
+<body>
+    <div class="game-container">
+        <h1>The Bright Pools</h1>
+        <p>
+            Vapor: <span id="vapor">0</span>
+        </p>
+        <p>
+            Pressure: <span id="pressure">1</span>
+        </p>
+        <p>
+            Vapor / sec: <span id="vps">0</span>
+        </p>
+        <button id="gather-btn">Breathe in the Vapors</button>
+        <button id="condensor-increment-btn" disabled>Condense Mist (Cost:<span id="condensor-increment-cost">10</span>)</button>
+        <button id="condensor-btn" disabled>Condensors: <span id="condensor-count">0</span> Cost of next Condensor: <span id="condensor-cost">25</span></button>
+        <button id="reset-btn">Reset Progress</button>
+    </div>
+    <script src="https://cdn.jsdelivr.net/npm/bignumber.js@latest/bignumber.min.js"></script>
+    <script src="game.js"></script>
+</body>
+</html>
